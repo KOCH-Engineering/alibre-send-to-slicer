@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 – 2026-11-29
+- **Automatic updates**: once a day the add-on checks GitHub for a newer release. A window shows what's new; **Update** downloads the installer, checks its SHA-256 and installs it silently when you close Alibre Design (Windows asks for permission once). **Later**, **Skip this version**, and *Check for updates automatically* can be switched off. **About → Check for updates** checks at once.
+- The installer can run silently (`/S`), used by the update.
+
 ## 0.3.5 – 2026-11-28
 - **Send to Slicer**: PrusaSlicer, Bambu Studio and OrcaSlicer (renamed from *Send to PrusaSlicer*).
 - Finds installed and unzipped/portable slicers automatically (running programs, programs Windows has seen run, "Open with", typical folders); alpha/beta/RC/nightly marked *pre-release*.

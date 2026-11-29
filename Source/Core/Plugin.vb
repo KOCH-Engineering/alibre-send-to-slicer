@@ -43,6 +43,10 @@ Namespace KochPrusaSlicer
                 If s.SlicerPath <> "" AndAlso Not String.Equals(s.SlicerPath, s.IconFor, StringComparison.OrdinalIgnoreCase) Then IconMaker.UpdateRibbonIcon(s)
             Catch
             End Try
+            Try
+                Updater.Start("Send to Slicer", "alibre-send-to-slicer", "KOCH-Send-to-Slicer-Setup-", Version, logIt, 35000)
+            Catch
+            End Try
         End Sub
 
         Public Sub ShowAbout(owner As IWin32Window)

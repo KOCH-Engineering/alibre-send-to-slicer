@@ -12,7 +12,7 @@ Unicode true
 !include "LogicLib.nsh"
 
 !define APPNAME   "KOCH Send to Slicer (Alibre add-on)"
-!define VERSION   "0.3.5"
+!define VERSION   "0.4.0"
 !define PUBLISHER "KOCH Engineering"
 !define ADDONID   "{CD41C50A-D5D1-4801-B9A1-785DEF849D54}"
 !define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\KochPrusaSlicer"
@@ -57,6 +57,15 @@ VIAddVersionKey "Comments" "Developed by ${PUBLISHER} (Henrik J. Koch, Denmark)"
   Pop $0
   Pop $1
   ${If} $0 == 0
+    ${If} ${Silent}
+      ; silent update: wait up to a minute for Alibre to finish closing
+      IntOp $R9 $R9 + 1
+      ${If} $R9 < 30
+        Sleep 2000
+        Goto check_again
+      ${EndIf}
+      Abort
+    ${EndIf}
     MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Alibre Design is running. Close Alibre Design and click Retry." IDRETRY check_again
     Abort
   ${EndIf}
@@ -66,7 +75,7 @@ Function .onInit
   SetShellVarContext all
   StrCpy $INSTDIR "$APPDATA\Alibre AddOns\KochPrusaSlicer"
   ${IfNot} ${RunningX64}
-    MessageBox MB_ICONSTOP "Alibre Design requires 64-bit Windows."
+    MessageBox MB_ICONSTOP "Alibre Design requires 64-bit Windows." /SD IDOK
     Abort
   ${EndIf}
   SetRegView 64
@@ -82,7 +91,7 @@ Function .onInit
   done:
   FindClose $R1
   ${If} $R0 == 0
-    MessageBox MB_YESNO|MB_ICONQUESTION "No Alibre Design installation was found on this computer. Install anyway?" IDYES +2
+    MessageBox MB_YESNO|MB_ICONQUESTION "No Alibre Design installation was found on this computer. Install anyway?" /SD IDYES IDYES +2
     Abort
   ${EndIf}
 FunctionEnd
