@@ -63,6 +63,15 @@ Each send clears the STL/STEP files from the previous send of the same model, so
 - Drawings cannot be sent; open the part or assembly instead.
 - The log is in `%LOCALAPPDATA%\Alibre AddOns\KochPrusaSlicer\addon.log`, and the settings are in `%APPDATA%\Koch Engineering\PrusaSlicer\settings.ini`.
 
+## Updates and privacy
+
+Once a day the add-on asks GitHub for the latest release of this repository (`api.github.com/repos/KOCH-Engineering/…/releases/latest`). If there is a newer version, a window shows what's new and offers **Update**, **Later** or **Skip this version**. **About → Check for updates** checks at once.
+
+- **Nothing about you is sent.** The check is an ordinary anonymous HTTPS request to GitHub – no data about you, your PC, your files or Alibre. KOCH Engineering runs no server and receives nothing.
+- **Nothing is installed without you.** You click **Update**, and Windows asks for permission when the installer runs (after you close Alibre Design).
+- **The download is checked** against the SHA-256 checksum GitHub publishes for the release, and checked again just before it runs.
+- **You can switch it off** with *Check for updates automatically* in the update window.
+
 ## Build from source
 
 ```
