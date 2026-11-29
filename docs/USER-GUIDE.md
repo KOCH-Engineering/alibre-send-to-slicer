@@ -131,6 +131,7 @@ Bambu Studio has a known issue where it sometimes ignores files sent to a window
 | My slicer isn't in the list | Start it, then click **Find**. Otherwise use **Browse…** |
 | The parts lie on top of each other | Make sure **Arrange** is ticked. If the slicer showed a question, answer it, and the add-on arranges afterwards. You can always press **A** in the slicer yourself |
 | A new slicer window opens every time | Turn on the "only one instance" preference (section 4) |
+| The parts are 25 times too small (or too big) in the slicer | STL files carry no units, and slicers read them as millimetres. If Alibre exports STL in inches, set Alibre's **System Options → STL → Output Units** to **millimetres** – or choose **STEP** as file format, which carries its units. (Tip from CADmatt on the Alibre forum.) |
 | "This is a drawing" | Open the part or assembly instead |
 | The button still shows the old logo | Restart Alibre Design (section 3.4) |
 | Anything else | Look at `%LOCALAPPDATA%\Alibre AddOns\KochPrusaSlicer\addon.log` and attach it to a [GitHub issue](../../issues) |
