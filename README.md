@@ -2,6 +2,8 @@
 
 # KOCH Send to Slicer – for Alibre Design
 
+[![Latest release](https://img.shields.io/github/v/release/KOCH-Engineering/alibre-send-to-slicer?label=latest&color=f7931e)](https://github.com/KOCH-Engineering/alibre-send-to-slicer/releases/latest) [![Downloads](https://img.shields.io/github/downloads/KOCH-Engineering/alibre-send-to-slicer/total?label=downloads&color=185fa5)](https://github.com/KOCH-Engineering/alibre-send-to-slicer/releases) ![License: MIT](https://img.shields.io/badge/license-MIT-555)
+
 **Developed by [KOCH Engineering](https://www.linkedin.com/in/henrikjkoch/) (Henrik J. Koch, Denmark). Built with Claude (Anthropic).**
 
 💬 **Questions, ideas or bugs?** Join the discussion in the [Alibre forum](https://www.alibre.com/forum/index.php?threads/three-free-add-ons-for-alibre-design-%E2%80%93-export-parts-send-to-prusaslicer-3dconnexion-keys.27260/) or open a GitHub issue.
