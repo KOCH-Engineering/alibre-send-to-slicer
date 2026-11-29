@@ -44,7 +44,7 @@ Namespace KochPrusaSlicer
             Catch
             End Try
             Try
-                Updater.Start("Send to Slicer", "alibre-send-to-slicer", "KOCH-Send-to-Slicer-Setup-", Version, logIt, 35000)
+                Updater.Start("Send to Slicer", "alibre-send-to-slicer", "KOCH-Send-to-Slicer-Setup-", Version, logIt, 35000, IO.Path.Combine(installFolder, IconMaker.RibbonIcon))
             Catch
             End Try
         End Sub
