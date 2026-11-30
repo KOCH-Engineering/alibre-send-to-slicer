@@ -1,7 +1,7 @@
 # Changelog
 
 
-## 0.6.0 – unreleased
+## 0.6.0 – 2026-11-30
 - **Updates without closing Alibre Design**: after you click **Update**, the add-on installs the new version at once and reloads itself. Only when the part Alibre keeps open (the loader) has changed – as in this version – the update waits until you close Alibre.
 - **One name everywhere** (KOCH Engineering add-ons now follow one rule): the add-on is installed in `C:\ProgramData\Alibre AddOns\KochSendToSlicer` (was `KochPrusaSlicer`), with `KochSendToSlicer.dll`; settings in `%APPDATA%\KOCH Engineering\KochSendToSlicer` (was `…\PrusaSlicer`), log in `%LOCALAPPDATA%\Alibre AddOns\KochSendToSlicer`, exported files in `%TEMP%\KochSendToSlicer`. The old folders are cleaned up: the installer removes the old add-on folder and its entry in Windows' app list, and the add-on moves your settings and log and removes the old temporary folder the first time it starts.
 - Downloaded update installers are deleted after a day.
