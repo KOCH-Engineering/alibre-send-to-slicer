@@ -141,7 +141,7 @@ Namespace AlibreAddOnAssembly
 
         Public Function MenuItemText(menuId As Integer) As String Implements IAlibreAddOn.MenuItemText
             Select Case menuId
-                Case ROOT_ID : Return "Slicer"
+                Case ROOT_ID : Return "Send to Slicer"
                 Case CMD_SEND : Return "Send to slicer"
                 Case CMD_SETTINGS : Return "Settings…"
                 Case CMD_ABOUT : Return "About…"
