@@ -13,7 +13,7 @@ Imports System.Text
 Imports System.Text.RegularExpressions
 Imports System.Windows.Forms
 
-Namespace KochPrusaSlicer
+Namespace KochSendToSlicer
 
     Friend Class ProblemReport
         Inherits Form

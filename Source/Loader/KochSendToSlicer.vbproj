@@ -2,14 +2,14 @@
 
   <PropertyGroup>
     <RootNamespace></RootNamespace>
-    <AssemblyName>KochPrusaSlicer</AssemblyName>
+    <AssemblyName>KochSendToSlicer</AssemblyName>
     <TargetFramework>net48</TargetFramework>
     <RestoreAdditionalProjectSources>https://api.nuget.org/v3/index.json</RestoreAdditionalProjectSources>
     <OptionExplicit>On</OptionExplicit>
     <PlatformTarget>x64</PlatformTarget>
     <OptionStrict>Off</OptionStrict>
     <OptionInfer>On</OptionInfer>
-    <Version>0.3.5</Version>
+    <Version>1.0.0</Version>
     <Product>KOCH Send to PrusaSlicer (KOCH Engineering)</Product>
     <AssemblyTitle>KOCH Send to PrusaSlicer</AssemblyTitle>
     <Authors>KOCH Engineering</Authors>
@@ -65,12 +65,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="SendToPrusaSlicer.ico" />
-    <None Remove="KochPrusaSlicer.adc" />
-    <Content Include="SendToPrusaSlicer.ico">
+    <None Remove="KochSendToSlicer.ico" />
+    <None Remove="KochSendToSlicer.adc" />
+    <Content Include="KochSendToSlicer.ico">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="KochPrusaSlicer.adc">
+    <Content Include="KochSendToSlicer.adc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

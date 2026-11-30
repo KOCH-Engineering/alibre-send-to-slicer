@@ -2,7 +2,7 @@
 Imports System.Drawing
 Imports System.Windows.Forms
 
-Namespace KochPrusaSlicer
+Namespace KochSendToSlicer
 
     Friend Class AboutForm
         Inherits Form
@@ -77,13 +77,13 @@ Namespace KochPrusaSlicer
         End Sub
 
         Private Shared Function AppData(rel As String) As String
-            Return IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Koch Engineering", rel)
+            Return IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "KOCH Engineering", rel)
         End Function
 
         ' what goes into a problem report
         Private Shared Function ReportFiles() As String()
-            Return New String() {IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Alibre AddOns", "KochPrusaSlicer", "addon.log"),
-                                            AppData("PrusaSlicer\settings.ini"),
+            Return New String() {IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Alibre AddOns", "KochSendToSlicer", "addon.log"),
+                                            AppData("KochSendToSlicer\settings.ini"),
                                             AppData("updates-alibre-send-to-slicer.ini")}
         End Function
 

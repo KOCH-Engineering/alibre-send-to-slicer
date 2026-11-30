@@ -1,9 +1,9 @@
-' KOCH Send to PrusaSlicer - settings (%APPDATA%\Koch Engineering\PrusaSlicer\settings.ini)
+' KOCH Send to PrusaSlicer - settings (%APPDATA%\KOCH Engineering\KochSendToSlicer\settings.ini)
 Imports System.Collections.Generic
 Imports System.IO
 Imports System.Linq
 
-Namespace KochPrusaSlicer
+Namespace KochSendToSlicer
 
     Public Class Settings
         Public Property SlicerPath As String = ""
@@ -43,7 +43,7 @@ Namespace KochPrusaSlicer
 
         Public Shared ReadOnly Property Folder As String
             Get
-                Return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Koch Engineering", "PrusaSlicer")
+                Return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "KOCH Engineering", "KochSendToSlicer")
             End Get
         End Property
 

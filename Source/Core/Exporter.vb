@@ -4,7 +4,7 @@ Imports System.IO
 Imports System.Linq
 Imports System.Text.RegularExpressions
 
-Namespace KochPrusaSlicer
+Namespace KochSendToSlicer
 
     Public Module Exporter
 
@@ -149,7 +149,7 @@ Namespace KochPrusaSlicer
             If s.ExportNextToModel AndAlso modelPath <> "" Then
                 Return Path.Combine(Path.GetDirectoryName(modelPath), "Print", modelName)
             End If
-            Return Path.Combine(Path.GetTempPath(), "KOCH PrusaSlicer", modelName)
+            Return Path.Combine(Path.GetTempPath(), "KochSendToSlicer", modelName)
         End Function
 
         ''' <summary>Creates the folder and removes STL/STEP files from an earlier send, so old parts do not linger.</summary>

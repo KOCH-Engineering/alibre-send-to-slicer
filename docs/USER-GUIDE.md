@@ -142,10 +142,10 @@ Bambu Studio has a known issue where it sometimes ignores files sent to a window
 
 | What | Where |
 |---|---|
-| Add-on | `C:\ProgramData\Alibre AddOns\KochPrusaSlicer` |
-| Settings | `%APPDATA%\Koch Engineering\PrusaSlicer\settings.ini` |
-| Exported files (temporary) | `%TEMP%\KOCH PrusaSlicer\<model>` |
-| Log | `%LOCALAPPDATA%\Alibre AddOns\KochPrusaSlicer\addon.log` |
+| Add-on | `C:\ProgramData\Alibre AddOns\KochSendToSlicer` |
+| Settings | `%APPDATA%\KOCH Engineering\KochSendToSlicer\settings.ini` |
+| Exported files (temporary) | `%TEMP%\KochSendToSlicer\<model>` |
+| Log | `%LOCALAPPDATA%\Alibre AddOns\KochSendToSlicer\addon.log` |
 
 The folder names still say "PrusaSlicer" because the add-on started as *Send to PrusaSlicer*. This keeps your settings when you update.
 

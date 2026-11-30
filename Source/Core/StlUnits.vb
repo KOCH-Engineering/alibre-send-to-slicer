@@ -8,7 +8,7 @@ Imports System.IO
 Imports System.Text
 Imports System.Text.RegularExpressions
 
-Namespace KochPrusaSlicer
+Namespace KochSendToSlicer
 
     Public Module StlUnits
 

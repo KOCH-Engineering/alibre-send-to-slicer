@@ -65,14 +65,14 @@ Each send clears the STL/STEP files from the previous send of the same model, so
 
 - Parts are exported in **their own coordinates**, not where they sit in the assembly. The slicer places them on the bed, so you can arrange them for printing.
 - Drawings cannot be sent; open the part or assembly instead.
-- The log is in `%LOCALAPPDATA%\Alibre AddOns\KochPrusaSlicer\addon.log`, and the settings are in `%APPDATA%\Koch Engineering\PrusaSlicer\settings.ini`.
+- The log is in `%LOCALAPPDATA%\Alibre AddOns\KochSendToSlicer\addon.log`, and the settings are in `%APPDATA%\KOCH Engineering\KochSendToSlicer\settings.ini`.
 
 ## Updates and privacy
 
 Once a day the add-on asks GitHub for the latest release of this repository (`api.github.com/repos/KOCH-Engineering/…/releases/latest`). If there is a newer version, a window shows what's new and offers **Update**, **Later** or **Skip this version**. **About → Check for updates** checks at once.
 
 - **Nothing about you is sent.** The check is an ordinary anonymous HTTPS request to GitHub – no data about you, your PC, your files or Alibre. KOCH Engineering runs no server and receives nothing.
-- **Nothing is installed without you.** You click **Update**, and Windows asks for permission when the installer runs (after you close Alibre Design).
+- **Nothing is installed without you.** You click **Update**, and Windows asks for permission when the installer runs. Usually it is installed **right away, while Alibre runs**, and the add-on reloads itself – no restart. Only when the part Alibre has open (the loader) changed, it is installed when you close Alibre Design.
 - **The download is checked** against the SHA-256 checksum GitHub publishes for the release, and checked again just before it runs.
 - **You can switch it off** at any time: **About → Check automatically once a day** (also in the update window).
 
@@ -89,8 +89,8 @@ There are many Alibre versions, printers, slicers and Windows setups out there �
 ## Build from source
 
 ```
-Source/Loader   KochPrusaSlicer.dll       – the small DLL Alibre loads (references AlibreX / AlibreAddOn)
-Source/Core     KochPrusaSlicer.Core.dll  – all logic and UI (.NET Framework 4.8, VB.NET, Alibre used late-bound)
+Source/Loader   KochSendToSlicer.dll      – the small DLL Alibre loads (references AlibreX / AlibreAddOn)
+Source/Core     KochSendToSlicer.Core.dll – all logic and UI (.NET Framework 4.8, VB.NET, Alibre used late-bound)
 installer/      NSIS script
 ```
 

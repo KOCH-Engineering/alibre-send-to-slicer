@@ -10,7 +10,7 @@ Imports System.Runtime.InteropServices
 Imports System.Text
 Imports System.Threading
 
-Namespace KochPrusaSlicer
+Namespace KochSendToSlicer
 
     Public Module Arranger
 

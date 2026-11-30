@@ -10,7 +10,7 @@ Imports System.Drawing.Imaging
 Imports System.IO
 Imports System.Runtime.InteropServices
 
-Namespace KochPrusaSlicer
+Namespace KochSendToSlicer
 
     Public Module IconMaker
 
@@ -21,8 +21,8 @@ Namespace KochPrusaSlicer
         <DllImport("user32.dll")> Private Function DestroyIcon(h As IntPtr) As Boolean
         End Function
 
-        Public Const RibbonIcon As String = "SendToPrusaSlicer.ico"        ' the file the .adc points to
-        Public Const DefaultIcon As String = "SendToSlicer-default.ico"    ' our own printer icon
+        Public Const RibbonIcon As String = "KochSendToSlicer.ico"        ' the file the .adc points to
+        Public Const DefaultIcon As String = "KochSendToSlicer-default.ico"    ' our own printer icon
 
         ''' <summary>
         ''' Writes outIco from the chosen slicer's icon + the orange arrow (the user's choice in Settings, otherwise the

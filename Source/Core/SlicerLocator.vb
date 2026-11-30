@@ -13,7 +13,7 @@ Imports System.Text.RegularExpressions
 Imports System.Windows.Forms
 Imports Microsoft.Win32
 
-Namespace KochPrusaSlicer
+Namespace KochSendToSlicer
 
     Public Module SlicerLocator
 

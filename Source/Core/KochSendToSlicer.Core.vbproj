@@ -2,13 +2,13 @@
 
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
-    <AssemblyName>KochPrusaSlicer.Core</AssemblyName>
+    <AssemblyName>KochSendToSlicer.Core</AssemblyName>
     <RootNamespace></RootNamespace>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OptionStrict>Off</OptionStrict>
     <OptionInfer>On</OptionInfer>
     <OptionExplicit>On</OptionExplicit>
-    <Version>0.5.0</Version>
+    <Version>0.6.0</Version>
     <Product>KOCH Send to PrusaSlicer (KOCH Engineering)</Product>
     <AssemblyTitle>KOCH Send to PrusaSlicer core</AssemblyTitle>
     <Company>KOCH Engineering</Company>

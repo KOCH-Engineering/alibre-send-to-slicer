@@ -1,4 +1,4 @@
-# Builds and installs the "KOCH Send to PrusaSlicer" add-on for Alibre Design (KOCH Engineering).
+# Builds and installs the "KOCH Send to Slicer" add-on for Alibre Design (KOCH Engineering).
 # Easiest: double-click install.cmd. Requires the .NET SDK.
 #
 # If Alibre Design is running, only the core is updated (no restart needed):
@@ -7,7 +7,8 @@
 $ErrorActionPreference = 'Stop'
 
 $AddOnId    = '{CD41C50A-D5D1-4801-B9A1-785DEF849D54}'
-$InstallDir = Join-Path $env:ProgramData 'Alibre AddOns\KochPrusaSlicer'
+$InstallDir = Join-Path $env:ProgramData 'Alibre AddOns\KochSendToSlicer'
+$OldDir     = Join-Path $env:ProgramData 'Alibre AddOns\KochPrusaSlicer'   # before 0.6
 $Source     = Join-Path $PSScriptRoot 'Source'
 $LoaderOut  = Join-Path $Source 'Loader\bin\Release\net48'
 $CoreOut    = Join-Path $Source 'Core\bin\Release\net48'
@@ -20,12 +21,12 @@ if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
 }
 
 $alibreRunning = [bool](Get-Process -Name 'Alibre Design' -ErrorAction SilentlyContinue)
-$loaderInstalled = Test-Path (Join-Path $InstallDir 'KochPrusaSlicer.dll')
+$loaderInstalled = Test-Path (Join-Path $InstallDir 'KochSendToSlicer.dll')
 $quick = $alibreRunning -and $loaderInstalled
 
 # --- core (never locked by Alibre) ---
 Write-Host 'Building core...' -ForegroundColor Cyan
-dotnet build (Join-Path $Source 'Core\KochPrusaSlicer.Core.vbproj') -c Release
+dotnet build (Join-Path $Source 'Core\KochSendToSlicer.Core.vbproj') -c Release
 if ($LASTEXITCODE -ne 0) { throw 'Build failed - see the output above.' }
 
 if (-not $quick) {
@@ -39,13 +40,13 @@ if (-not $quick) {
     if (-not $alibre) { throw 'No Alibre Design installation was found under Program Files.' }
     $progPath = (Join-Path $alibre.FullName 'Program') + '\'
     Write-Host "Building loader against $progPath" -ForegroundColor Cyan
-    dotnet build (Join-Path $Source 'Loader\KochPrusaSlicer.vbproj') -c Release ("-p:AlibreProgramPath=" + $progPath + '\')   # extra \ so the trailing \ does not escape the quote
+    dotnet build (Join-Path $Source 'Loader\KochSendToSlicer.vbproj') -c Release ("-p:AlibreProgramPath=" + $progPath + '\')   # extra \ so the trailing \ does not escape the quote
     if ($LASTEXITCODE -ne 0) { throw 'Build failed - see the output above.' }
 }
 
 Write-Host "Copying to $InstallDir" -ForegroundColor Cyan
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
-Copy-Item (Join-Path $CoreOut 'KochPrusaSlicer.Core.dll') $InstallDir -Force
+Copy-Item (Join-Path $CoreOut 'KochSendToSlicer.Core.dll') $InstallDir -Force
 Copy-Item (Join-Path $CoreOut 'linkedin.png') $InstallDir -Force
 
 if ($quick) {
@@ -55,18 +56,23 @@ if ($quick) {
     exit 0
 }
 
-Copy-Item (Join-Path $LoaderOut 'KochPrusaSlicer.dll') $InstallDir -Force
-Copy-Item (Join-Path $LoaderOut 'KochPrusaSlicer.adc') $InstallDir -Force
-Copy-Item (Join-Path $LoaderOut 'SendToPrusaSlicer.ico') $InstallDir -Force
-Copy-Item (Join-Path $LoaderOut 'SendToPrusaSlicer.ico') (Join-Path $InstallDir 'SendToSlicer-default.ico') -Force
+Copy-Item (Join-Path $LoaderOut 'KochSendToSlicer.dll') $InstallDir -Force
+Copy-Item (Join-Path $LoaderOut 'KochSendToSlicer.adc') $InstallDir -Force
+Copy-Item (Join-Path $LoaderOut 'KochSendToSlicer.ico') $InstallDir -Force
+Copy-Item (Join-Path $LoaderOut 'KochSendToSlicer.ico') (Join-Path $InstallDir 'KochSendToSlicer-default.ico') -Force
 # Ribbon icon: the chosen slicer's icon + the KOCH arrow (our own icon if no slicer is found).
 # Users may rewrite this one file, so the add-on can follow a new choice in Settings.
 try {
-    Add-Type -Path (Join-Path $InstallDir 'KochPrusaSlicer.Core.dll')
-    $iconErr = [KochPrusaSlicer.IconMaker]::Build((Join-Path $InstallDir 'SendToPrusaSlicer.ico'), '')
+    Add-Type -Path (Join-Path $InstallDir 'KochSendToSlicer.Core.dll')
+    $iconErr = [KochSendToSlicer.IconMaker]::Build((Join-Path $InstallDir 'KochSendToSlicer.ico'), '')
     if ($iconErr) { Write-Host "Using the add-on's own icon ($iconErr)" } else { Write-Host 'Icon made from your slicer' }
 } catch { Write-Host "Using the add-on's own icon ($($_.Exception.Message))" }
-& icacls (Join-Path $InstallDir 'SendToPrusaSlicer.ico') /grant '*S-1-5-32-545:M' | Out-Null
+& icacls (Join-Path $InstallDir 'KochSendToSlicer.ico') /grant '*S-1-5-32-545:M' | Out-Null
+
+# The add-on before 0.6 lived in ...\Alibre AddOns\KochPrusaSlicer: remove it and its uninstall entry
+# (Alibre finds the new one through the same add-on ID; the add-on moves your settings itself)
+if (Test-Path $OldDir) { Remove-Item $OldDir -Recurse -Force; Write-Host "Removed $OldDir" }
+Remove-Item 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\KochPrusaSlicer' -Recurse -Force -ErrorAction SilentlyContinue
 
 Write-Host 'Registering the add-on with Alibre...' -ForegroundColor Cyan
 $key = 'HKLM:\SOFTWARE\Alibre Design Add-Ons'

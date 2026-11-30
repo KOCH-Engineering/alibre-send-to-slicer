@@ -5,7 +5,7 @@ Imports System.IO
 Imports System.Linq
 Imports System.Windows.Forms
 
-Namespace KochPrusaSlicer
+Namespace KochSendToSlicer
 
     Friend Class ProgressForm
         Inherits Form

@@ -1,7 +1,7 @@
 ' KOCH Send to PrusaSlicer - Alibre Design add-on (loader)
 ' (c) 2026 KOCH Engineering (Henrik J. Koch, Denmark) - MIT License
 '
-' This small DLL is what Alibre loads and locks. It reads KochPrusaSlicer.Core.dll into memory
+' This small DLL is what Alibre loads and locks. It reads KochSendToSlicer.Core.dll into memory
 ' (so that file is never locked). After installing a new core, "Reload add-on" picks it up
 ' without restarting Alibre Design.
 
@@ -69,12 +69,14 @@ Namespace AlibreAddOnAssembly
 
         Private Sub LoadCore()
             Try
-                Dim file = Path.Combine(_folder, "KochPrusaSlicer.Core.dll")
+                Dim file = Path.Combine(_folder, "KochSendToSlicer.Core.dll")
                 Dim asm = Assembly.Load(IO.File.ReadAllBytes(file))
                 _coreVersion = asm.GetName().Version.ToString(3)
-                Dim t = asm.GetType("KochPrusaSlicer.Plugin", True)
+                Dim t = asm.GetType("KochSendToSlicer.Plugin", True)
                 Dim logIt As Action(Of String) = AddressOf Log.Write
-                _core = Activator.CreateInstance(t, New Object() {_folder, logIt})
+                ' the core can ask for a reload itself, after it has installed an update while Alibre runs
+                Dim reloadIt As Action = AddressOf ReloadCore
+                _core = Activator.CreateInstance(t, New Object() {_folder, logIt, reloadIt})
             Catch ex As Exception
                 _core = Nothing
                 Log.Write("Loading the core failed: " & ex.ToString())
@@ -88,6 +90,13 @@ Namespace AlibreAddOnAssembly
                 Log.Write("Disposing the core failed: " & ex.Message)
             End Try
             _core = Nothing
+        End Sub
+
+        Private Sub ReloadCore()
+            Dim before = _coreVersion
+            UnloadCore()
+            LoadCore()
+            Log.Write("Reloaded core " & before & " -> " & _coreVersion & " (update)")
         End Sub
 
         Public Sub Shutdown()
@@ -157,7 +166,7 @@ Namespace AlibreAddOnAssembly
 
         Public Function MenuIcon(menuID As Integer) As String Implements IAlibreAddOn.MenuIcon
             If menuID = ROOT_ID Then Return String.Empty
-            Return "SendToPrusaSlicer.ico"
+            Return "KochSendToSlicer.ico"
         End Function
 
         Public Function PopupMenu(menuId As Integer) As Boolean Implements IAlibreAddOn.PopupMenu
@@ -227,7 +236,7 @@ Namespace AlibreAddOnAssembly
     Public Module Log
         Public ReadOnly FilePath As String = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "Alibre AddOns", "KochPrusaSlicer", "addon.log")
+            "Alibre AddOns", "KochSendToSlicer", "addon.log")
         Public Sub Write(msg As String)
             Try
                 Directory.CreateDirectory(Path.GetDirectoryName(FilePath))

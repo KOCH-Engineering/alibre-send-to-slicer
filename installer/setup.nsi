@@ -1,5 +1,5 @@
 Unicode true
-; KOCH Send to PrusaSlicer - installer (KOCH Engineering)
+; KOCH Send to Slicer - installer (KOCH Engineering)
 ; Build: build both projects (Release), then  makensis installer\setup.nsi
 !ifndef LOADER
   !define LOADER "..\Source\Loader\bin\Release\net48"
@@ -10,12 +10,24 @@ Unicode true
 !include "MUI2.nsh"
 !include "x64.nsh"
 !include "LogicLib.nsh"
+!include "FileFunc.nsh"
+
+Var Hot   ; 1 = /HOT: update while Alibre Design runs (only the core; the loader must be unchanged)
 
 !define APPNAME   "KOCH Send to Slicer (Alibre add-on)"
-!define VERSION   "0.5.0"
+!define VERSION   "0.6.0"
 !define PUBLISHER "KOCH Engineering"
 !define ADDONID   "{CD41C50A-D5D1-4801-B9A1-785DEF849D54}"
-!define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\KochPrusaSlicer"
+!define NAME      "KochSendToSlicer"
+!define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${NAME}"
+; before 0.6 the add-on was called KochPrusaSlicer (folder, DLLs, uninstall entry)
+!define OLDNAME   "KochPrusaSlicer"
+; the loader in this installer - an update while Alibre runs (/HOT) is only possible if the installed one is the same
+!getdllversion "${LOADER}\${NAME}.dll" LOADERV_
+!define /math LOADERV_HI ${LOADERV_1} << 16
+!define /math LOADERV_HI2 ${LOADERV_HI} | ${LOADERV_2}
+!define /math LOADERV_LO ${LOADERV_3} << 16
+!define /math LOADERV_LO2 ${LOADERV_LO} | ${LOADERV_4}
 
 Name "${APPNAME}"
 OutFile "KOCH-Send-to-Slicer-Setup-${VERSION}.exe"
@@ -31,12 +43,12 @@ VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "LegalCopyright" "(c) 2026 ${PUBLISHER}"
 VIAddVersionKey "Comments" "Developed by ${PUBLISHER} (Henrik J. Koch, Denmark)"
 
-!define MUI_ICON   "${LOADER}\SendToPrusaSlicer.ico"
-!define MUI_UNICON "${LOADER}\SendToPrusaSlicer.ico"
+!define MUI_ICON   "${LOADER}\${NAME}.ico"
+!define MUI_UNICON "${LOADER}\${NAME}.ico"
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TITLE "KOCH Send to PrusaSlicer for Alibre Design"
-!define MUI_WELCOMEPAGE_TEXT "KOCH Engineering - Henrik J. Koch - Denmark - © 2026$\r$\nBuilt with Claude (Anthropic).$\r$\n$\r$\nOne click sends the open part - or every part of the open assembly as separate objects - from Alibre Design to PrusaSlicer.$\r$\n$\r$\nRequires Alibre Design (64-bit) and PrusaSlicer.$\r$\n$\r$\nPlease close Alibre Design before you continue."
-!define MUI_FINISHPAGE_TEXT "KOCH Send to PrusaSlicer is installed. Thank you for using a tool from KOCH Engineering.$\r$\n$\r$\nStart Alibre Design and click Add-on > PrusaSlicer > Send to PrusaSlicer"
+!define MUI_WELCOMEPAGE_TITLE "KOCH Send to Slicer for Alibre Design"
+!define MUI_WELCOMEPAGE_TEXT "KOCH Engineering - Henrik J. Koch - Denmark - © 2026$\r$\nBuilt with Claude (Anthropic).$\r$\n$\r$\nOne click sends the open part - or every part of the open assembly as separate objects - from Alibre Design to PrusaSlicer, Bambu Studio or OrcaSlicer.$\r$\n$\r$\nRequires Alibre Design (64-bit) and one of these slicers.$\r$\n$\r$\nPlease close Alibre Design before you continue."
+!define MUI_FINISHPAGE_TEXT "KOCH Send to Slicer is installed. Thank you for using a tool from KOCH Engineering.$\r$\n$\r$\nStart Alibre Design and click Add-on > Slicer > Send to slicer"
 !define MUI_FINISHPAGE_SHOWREADME "$INSTDIR\README.txt"
 !define MUI_FINISHPAGE_SHOWREADME_TEXT "Show README"
 !define MUI_FINISHPAGE_SHOWREADME_NOTCHECKED
@@ -73,7 +85,24 @@ VIAddVersionKey "Comments" "Developed by ${PUBLISHER} (Henrik J. Koch, Denmark)"
 
 Function .onInit
   SetShellVarContext all
-  StrCpy $INSTDIR "$APPDATA\Alibre AddOns\KochPrusaSlicer"
+  StrCpy $INSTDIR "$APPDATA\Alibre AddOns\${NAME}"
+  ; /HOT (from the add-on's own update, Alibre running): only if the installed loader is this one,
+  ; otherwise exit with code 3 and change nothing - the update then runs when Alibre closes
+  StrCpy $Hot 0
+  ${GetParameters} $R0
+  ClearErrors
+  ${GetOptions} $R0 "/HOT" $R1
+  ${IfNot} ${Errors}
+    StrCpy $Hot 1
+    ClearErrors
+    GetDLLVersion "$INSTDIR\${NAME}.dll" $R2 $R3
+    ${If} ${Errors}
+    ${OrIf} $R2 != ${LOADERV_HI2}
+    ${OrIf} $R3 != ${LOADERV_LO2}
+      SetErrorLevel 3
+      Quit
+    ${EndIf}
+  ${EndIf}
   ${IfNot} ${RunningX64}
     MessageBox MB_ICONSTOP "Alibre Design requires 64-bit Windows." /SD IDOK
     Abort
@@ -97,24 +126,35 @@ Function .onInit
 FunctionEnd
 
 Section "Install"
-  !insertmacro CheckAlibre
   SetRegView 64
   SetOutPath "$INSTDIR"
+  ${IfNot} $Hot == 1
+    ; (with /HOT Alibre runs and has the unchanged loader open, and the ribbon icon follows the user's
+    ;  slicer - both are left as they are; the add-on then reloads its core itself)
+    !insertmacro CheckAlibre
+    SetOverwrite on
+    File "${LOADER}\${NAME}.dll"
+    File "${LOADER}\${NAME}.adc"
+    File "${LOADER}\${NAME}.ico"
+  ${EndIf}
   SetOverwrite on
-  File "${LOADER}\KochPrusaSlicer.dll"
-  File "${LOADER}\KochPrusaSlicer.adc"
-  File "${LOADER}\SendToPrusaSlicer.ico"
-  File "/oname=SendToSlicer-default.ico" "${LOADER}\SendToPrusaSlicer.ico"
-  File "${CORE}\KochPrusaSlicer.Core.dll"
+  File "/oname=${NAME}-default.ico" "${LOADER}\${NAME}.ico"
+  File "${CORE}\${NAME}.Core.dll"
   File "${CORE}\linkedin.png"
   File "README.txt"
   File "/oname=LICENSE.txt" "..\LICENSE"
 
-  ; Ribbon icon from the PrusaSlicer on this PC + the KOCH arrow (our own icon stays if PrusaSlicer is not found)
-  nsExec::ExecToLog `powershell -NoProfile -ExecutionPolicy Bypass -Command "Add-Type -Path '$INSTDIR\KochPrusaSlicer.Core.dll'; [KochPrusaSlicer.IconMaker]::Build('$INSTDIR\SendToPrusaSlicer.ico', '')"`
+  ${IfNot} $Hot == 1
+    ; Ribbon icon from the PrusaSlicer on this PC + the KOCH arrow (our own icon stays if PrusaSlicer is not found)
+    nsExec::ExecToLog `powershell -NoProfile -ExecutionPolicy Bypass -Command "Add-Type -Path '$INSTDIR\${NAME}.Core.dll'; [${NAME}.IconMaker]::Build('$INSTDIR\${NAME}.ico', '')"`
+    ; users may rewrite the ribbon icon, so it can follow the slicer chosen in Settings
+    nsExec::ExecToLog 'icacls "$INSTDIR\${NAME}.ico" /grant *S-1-5-32-545:M'
 
-  ; users may rewrite the ribbon icon, so it can follow the slicer chosen in Settings
-  nsExec::ExecToLog 'icacls "$INSTDIR\SendToPrusaSlicer.ico" /grant *S-1-5-32-545:M'
+    ; Before 0.6 the add-on lived in ...\Alibre AddOns\KochPrusaSlicer - remove it. Alibre finds this one
+    ; through the same add-on ID below. Your settings are moved by the add-on itself the first time it starts.
+    RMDir /r "$APPDATA\Alibre AddOns\${OLDNAME}"
+  ${EndIf}
+  DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${OLDNAME}"
 
   ; Register the add-on with Alibre
   WriteRegStr HKLM "SOFTWARE\Alibre Design Add-Ons" "${ADDONID}" "$INSTDIR"
@@ -125,7 +165,7 @@ Section "Install"
   WriteRegStr HKLM "${UNINSTKEY}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKLM "${UNINSTKEY}" "Publisher" "${PUBLISHER}"
   WriteRegStr HKLM "${UNINSTKEY}" "URLInfoAbout" "https://github.com/KOCH-Engineering/alibre-send-to-slicer"
-  WriteRegStr HKLM "${UNINSTKEY}" "DisplayIcon" "$INSTDIR\SendToPrusaSlicer.ico"
+  WriteRegStr HKLM "${UNINSTKEY}" "DisplayIcon" "$INSTDIR\${NAME}.ico"
   WriteRegStr HKLM "${UNINSTKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKLM "${UNINSTKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegDWORD HKLM "${UNINSTKEY}" "NoModify" 1
@@ -138,11 +178,13 @@ Section "Uninstall"
   SetRegView 64
   DeleteRegValue HKLM "SOFTWARE\Alibre Design Add-Ons" "${ADDONID}"
   DeleteRegKey HKLM "${UNINSTKEY}"
-  Delete "$INSTDIR\KochPrusaSlicer.dll"
-  Delete "$INSTDIR\KochPrusaSlicer.Core.dll"
-  Delete "$INSTDIR\KochPrusaSlicer.adc"
-  Delete "$INSTDIR\SendToPrusaSlicer.ico"
-  Delete "$INSTDIR\SendToSlicer-default.ico"
+  DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${OLDNAME}"
+  RMDir /r "$APPDATA\Alibre AddOns\${OLDNAME}"
+  Delete "$INSTDIR\${NAME}.dll"
+  Delete "$INSTDIR\${NAME}.Core.dll"
+  Delete "$INSTDIR\${NAME}.adc"
+  Delete "$INSTDIR\${NAME}.ico"
+  Delete "$INSTDIR\${NAME}-default.ico"
   Delete "$INSTDIR\linkedin.png"
   Delete "$INSTDIR\README.txt"
   Delete "$INSTDIR\LICENSE.txt"

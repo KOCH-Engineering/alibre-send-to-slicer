@@ -31,9 +31,9 @@ REQUIREMENTS
 - PrusaSlicer 2.4+, Bambu Studio or OrcaSlicer
 
 FILES
-- Add-on:   C:\ProgramData\Alibre AddOns\KochPrusaSlicer
-- Settings: %APPDATA%\Koch Engineering\PrusaSlicer\settings.ini
-- Log:      %LOCALAPPDATA%\Alibre AddOns\KochPrusaSlicer\addon.log
+- Add-on:   C:\ProgramData\Alibre AddOns\KochSendToSlicer
+- Settings: %APPDATA%\KOCH Engineering\KochSendToSlicer\settings.ini
+- Log:      %LOCALAPPDATA%\Alibre AddOns\KochSendToSlicer\addon.log
 
 UNINSTALL
 Windows Settings > Apps > KOCH Send to Slicer (Alibre add-on).

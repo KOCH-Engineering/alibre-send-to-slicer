@@ -1,7 +1,7 @@
 ' KOCH Send to PrusaSlicer - core
 ' (c) 2026 KOCH Engineering (Henrik J. Koch, Denmark) - MIT License
 '
-' Created by the loader (KochPrusaSlicer.dll) with the add-on folder and a log callback.
+' Created by the loader (KochSendToSlicer.dll) with the add-on folder and a log callback.
 ' Alibre objects are used late-bound (Option Strict Off), so the core needs no Alibre references.
 
 Imports System.Collections.Generic
@@ -10,7 +10,7 @@ Imports System.IO
 Imports System.Linq
 Imports System.Windows.Forms
 
-Namespace KochPrusaSlicer
+Namespace KochSendToSlicer
 
     Public Class Plugin
         Implements IDisposable
@@ -34,9 +34,16 @@ Namespace KochPrusaSlicer
         End Property
 
         Public Sub New(installFolder As String, logIt As Action(Of String))
+            Me.New(installFolder, logIt, Nothing)
+        End Sub
+
+        ''' <summary>reloadIt (loader 1.0 and newer): lets an update installed while Alibre runs take effect at once.</summary>
+        Public Sub New(installFolder As String, logIt As Action(Of String), reloadIt As Action)
             AddOnFolder = installFolder
             _log = logIt
             Log("Core " & Version & " loaded")
+            ' before 0.6 the settings were in ...\Koch Engineering\PrusaSlicer and the log in ...\KochPrusaSlicer
+            Migration.Run("PrusaSlicer", "KochPrusaSlicer", "KochSendToSlicer", {"KOCH PrusaSlicer"}, AddressOf Log)
             ' keep the ribbon icon in step with the chosen slicer (takes effect at the next Alibre start)
             Try
                 Dim s = Settings.Load()
@@ -44,7 +51,7 @@ Namespace KochPrusaSlicer
             Catch
             End Try
             Try
-                Updater.Start("Send to Slicer", "alibre-send-to-slicer", "KOCH-Send-to-Slicer-Setup-", Version, logIt, 35000, IO.Path.Combine(installFolder, IconMaker.RibbonIcon))
+                Updater.Start("Send to Slicer", "alibre-send-to-slicer", "KOCH-Send-to-Slicer-Setup-", Version, logIt, 35000, IO.Path.Combine(installFolder, IconMaker.RibbonIcon), reloadIt)
             Catch
             End Try
         End Sub
