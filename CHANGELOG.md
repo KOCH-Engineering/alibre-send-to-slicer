@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
-- Report a problem: when the report is made, a window on top of everything shows where the zip file is (full path), with **Show in folder** and **Copy path** – the e-mail window could hide the Desktop. Alibre's start window *Home* is no longer renamed in the report.
-- **Report a problem…** (About window): write what happened; the add-on saves a zip with its log and settings on your Desktop and opens an e-mail to KOCH Engineering - you attach the zip and send it. Nothing is sent automatically. File names and your Windows user name are hidden in the report by default.
-- Update: the installer is checked once more just before it runs. **About → Check automatically once a day** switches the daily check off and on. README: *Updates and privacy*.
+## 0.5.0 – 2026-11-30
+- **STL in inches is fixed automatically** (CADmatt): STL files carry no units, and slicers read them as millimetres. If Alibre's *System Options → STL → Output Units* is set to inches (or feet), the parts arrived 25.4 times too small. After each STL export the add-on compares the file with the part's size in Alibre and scales a file written in inches or feet to millimetres. Always on, nothing to set; the log says when it happened.
+- **About → Report a problem…**: write what happened; the add-on saves a zip with its log and settings on your Desktop – names of your files and your Windows user name hidden – shows where it is, and opens an e-mail to KOCH Engineering. You attach the zip and send it; nothing is sent automatically.
+- **About → Check automatically once a day** switches the daily update check off and on.
+- Update: the installer is checked once more just before it runs. README: *Updates and privacy*, *Something not working?*
 
 ## 0.4.0 – 2026-11-29
 - **Automatic updates**: once a day the add-on checks GitHub for a newer release. A window shows what's new; **Update** downloads the installer, checks its SHA-256 and installs it silently when you close Alibre Design (Windows asks for permission once). **Later**, **Skip this version**, and *Check for updates automatically* can be switched off. **About → Check for updates** checks at once.

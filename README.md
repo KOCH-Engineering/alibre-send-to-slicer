@@ -19,6 +19,8 @@ One click in Alibre Design sends the open **part**, or **every part of the open 
 - **One object per instance:** 4 identical bolts in the assembly give 4 objects (can be turned off).
 - **Same rules as Export Parts:** sub-assemblies are included, suppressed parts are skipped, and hidden parts can be skipped too.
 - **Mesh quality** follows your own STL export settings in Alibre.
+- **Always the right size:** an STL that Alibre writes in inches or feet is scaled to millimetres automatically, so the parts don't arrive 25.4 times too small.
+- **Report a problem** from the About window: a zip with the log and settings (your names hidden) that you mail yourself – nothing is sent automatically.
 - **Arranged on the bed:** when more than one object is sent, the add-on presses **A** (Arrange) in the slicer's 3D view once loading has finished, so the parts don't lie on top of each other (can be turned off).
 - **Uses the open slicer:** the parts are added to the slicer window you already have open (with its *only one instance* preference), or the slicer is started.
 - **Finds your slicers automatically**, including unzipped/portable copies (from running programs, Windows' list of programs that have run, "Open with" associations and typical folders). Alpha, beta, RC and nightly builds are marked *pre-release*. Without a choice, the newest stable PrusaSlicer is used, then Bambu Studio, then OrcaSlicer; your choice is remembered.

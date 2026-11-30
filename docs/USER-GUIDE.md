@@ -131,7 +131,7 @@ Bambu Studio has a known issue where it sometimes ignores files sent to a window
 | My slicer isn't in the list | Start it, then click **Find**. Otherwise use **Browse…** |
 | The parts lie on top of each other | Make sure **Arrange** is ticked. If the slicer showed a question, answer it, and the add-on arranges afterwards. You can always press **A** in the slicer yourself |
 | A new slicer window opens every time | Turn on the "only one instance" preference (section 4) |
-| The parts are 25 times too small (or too big) in the slicer | STL files carry no units, and slicers read them as millimetres. If Alibre exports STL in inches, set Alibre's **System Options → STL → Output Units** to **millimetres** – or choose **STEP** as file format, which carries its units. (Tip from CADmatt on the Alibre forum.) |
+| The parts are 25 times too small (or too big) in the slicer | STL files carry no units, and slicers read them as millimetres. Since 0.5.0 the add-on scales an STL that Alibre wrote in **inches or feet** to millimetres by itself (the log says *STL units: … scaled x25.4*). If parts are still the wrong size, check Alibre's **System Options → STL → Output Units** (millimetres is best) and *Scale*, or choose **STEP**, which carries its units. (Reported by CADmatt on the Alibre forum.) |
 | "This is a drawing" | Open the part or assembly instead |
 | The button still shows the old logo | Restart Alibre Design (section 3.4) |
 | Anything else | **About → Report a problem…** makes a zip with the log and settings (file names and your user name hidden) and opens an e-mail to KOCH Engineering – attach the zip and send it. Nothing is sent automatically. See the [README](../README.md#something-not-working-report-a-problem). |

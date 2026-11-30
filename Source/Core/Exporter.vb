@@ -14,6 +14,8 @@ Namespace KochPrusaSlicer
             Public ReadOnly Errors As New List(Of String)
             Public ReadOnly Skipped As New List(Of String)
             Public Exported As Integer
+            ''' <summary>STL files written in inches or feet and scaled to millimetres.</summary>
+            Public Rescaled As Integer
             Public Message As String = ""
             Public Folder As String = ""
         End Class
@@ -81,6 +83,8 @@ Namespace KochPrusaSlicer
                         p.Session.ExportSTL(target)
                     End If
                     If Not File.Exists(target) Then Throw New IOException("no file was written")
+                    ' an STL written in inches/feet (Alibre's STL output units) is scaled to millimetres
+                    If Not s.IsStep AndAlso StlUnits.FixUnits(target, p.Session, base) <> 1 Then r.Rescaled += 1
                     r.Exported += 1
                     Dim copies = If(s.CopyPerInstance, Math.Max(1, p.Count), 1)
                     For c = 1 To copies
