@@ -16,7 +16,7 @@ For installation, see the [README](../README.md#install).
 
 ## 1. The menu
 
-In Alibre Design, go to the **Add-on** tab and click **Slicer**:
+In Alibre Design, go to the **Add-on** tab and click **Send to Slicer**:
 
 | Entry | What it does |
 |---|---|
@@ -30,7 +30,7 @@ In Alibre Design, go to the **Add-on** tab and click **Slicer**:
 ## 2. Sending parts
 
 1. Open a **part** or an **assembly** in Alibre Design. Drawings can't be sent.
-2. Click **Slicer → Send to slicer**.
+2. Click **Send to Slicer → Send to slicer**.
 3. A small window shows the progress while the parts are exported.
 4. Your slicer opens, or the window you already have open receives the parts.
 5. With more than one object, the add-on waits until the slicer has finished loading and then **arranges** the parts on the bed by pressing **A** in the slicer's 3D view.
@@ -102,7 +102,7 @@ Each send removes the files from the previous send of the same model, so old par
 
 ### 3.4 The icon follows your slicer
 
-The **Slicer** button and the About window show the logo of the slicer you've chosen, with the orange KOCH arrow pointing into it. When you change slicer:
+The **Send to Slicer** button and the About window show the logo of the slicer you've chosen, with the orange KOCH arrow pointing into it. When you change slicer:
 - **About** shows the new logo immediately.
 - **The ribbon button** changes the next time Alibre Design starts, because Alibre only reads the icon at startup.
 

@@ -31,7 +31,7 @@ One click in Alibre Design sends the open **part**, or **every part of the open 
 
 1. Download `KOCH-Send-to-Slicer-Setup-x.y.z.zip` from **[Releases](../../releases)** and unzip it.
 2. Close Alibre Design and run the `.exe`. The installer is not code-signed; if Windows SmartScreen warns you, click **More info → Run anyway**.
-3. Start Alibre Design. You'll find **Add-on → Slicer → Send to slicer**.
+3. Start Alibre Design. You'll find **Add-on → Send to Slicer → Send to slicer**.
 
 **Tip:** turn on the slicer's *only one instance* preference (PrusaSlicer: **Preferences → "Allow just a single PrusaSlicer instance"**). New parts then go into the window you already have open. PrusaSlicer is also started with `--single-instance`.
 

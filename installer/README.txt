@@ -11,13 +11,13 @@ OrcaSlicer, and arranges them on the bed.
 
 HOW TO USE
 1. Open a part or an assembly in Alibre Design.
-2. Click  Add-on > Slicer > Send to slicer
+2. Click  Add-on > Send to Slicer > Send to slicer
 3. Your slicer opens (or the open slicer window gets the parts).
 
 Tip: turn on the slicer's "only one instance" preference, so new parts are
 added to the window you already have open.
 
-SETTINGS  (Add-on > Slicer > Settings...)
+SETTINGS  (Add-on > Send to Slicer > Settings...)
 - Your slicer: Automatic (newest stable) or a specific version - installed
   and unzipped/portable copies (incl. alpha/beta) are found automatically
 - Arrange the parts on the bed after loading

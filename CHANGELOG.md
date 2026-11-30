@@ -5,6 +5,7 @@
 - **Updates without closing Alibre Design**: after you click **Update**, the add-on installs the new version at once and reloads itself. Only when the part Alibre keeps open (the loader) has changed – as in this version – the update waits until you close Alibre.
 - **One name everywhere** (KOCH Engineering add-ons now follow one rule): the add-on is installed in `C:\ProgramData\Alibre AddOns\KochSendToSlicer` (was `KochPrusaSlicer`), with `KochSendToSlicer.dll`; settings in `%APPDATA%\KOCH Engineering\KochSendToSlicer` (was `…\PrusaSlicer`), log in `%LOCALAPPDATA%\Alibre AddOns\KochSendToSlicer`, exported files in `%TEMP%\KochSendToSlicer`. The old folders are cleaned up: the installer removes the old add-on folder and its entry in Windows' app list, and the add-on moves your settings and log and removes the old temporary folder the first time it starts.
 - Downloaded update installers are deleted after a day.
+- The button in Alibre's Add-on tab shows the product name on two lines, like the other KOCH add-ons.
 
 ## 0.5.0 – 2026-11-30
 - **STL in inches is fixed automatically** (CADmatt): STL files carry no units, and slicers read them as millimetres. If Alibre's *System Options → STL → Output Units* is set to inches (or feet), the parts arrived 25.4 times too small. After each STL export the add-on compares the file with the part's size in Alibre and scales a file written in inches or feet to millimetres. Always on, nothing to set; the log says when it happened.
