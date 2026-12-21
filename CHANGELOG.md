@@ -2,7 +2,7 @@
 
 
 ## 0.7.1 – 2026-12-21
-- **Problem reports hide the names of your parts and assemblies** everywhere in the log (also in export folders and part lists) when *Hide file names* is ticked – before, only file names and your Windows user name were hidden.
+- Report a problem: more of the report is anonymized when *Hide file names* is ticked.
 
 ## 0.7.0 – 2026-12-21
 - **Send a problem report with one click.** *About → Report a problem…* now has **Send report**: the zip with the log and settings goes over a secure connection straight to KOCH Engineering's own web server, which passes it on by e-mail – no e-mail program, no attaching. Nothing is sent before you click it. You can add your e-mail address if you would like an answer. Reports are deleted from the server after 90 days. If sending fails (no internet), the e-mail way is offered as before.
