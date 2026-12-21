@@ -5,6 +5,7 @@
 - **Send a problem report with one click.** *About → Report a problem…* now has **Send report**: the zip with the log and settings goes over a secure connection straight to KOCH Engineering's own web server, which passes it on by e-mail – no e-mail program, no attaching. Nothing is sent before you click it. You can add your e-mail address if you would like an answer. Reports are deleted from the server after 90 days. If sending fails (no internet), the e-mail way is offered as before.
 - **Simpler menu:** *Reload add-on* is gone – the add-on now notices a newly installed version and reloads itself.
 - The report window grows with Windows' text size (125 %, 150 %).
+- **PrusaSlicer's configuration update question no longer loses your parts.** When PrusaSlicer starts with *Configuration update* (it often does after new printer profiles, e.g. for the INDX), the files from Alibre were not loaded. The add-on now waits for your answer and then sends the parts again.
 - The log notes only slicers among the running programs – no other program names.
 - **Updating:** this version changes the part Alibre loads at start, so it is installed **when you close Alibre Design** – click **Update**, finish your work and close Alibre; Windows asks for permission once.
 
