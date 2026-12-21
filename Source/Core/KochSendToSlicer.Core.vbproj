@@ -8,12 +8,13 @@
     <OptionStrict>Off</OptionStrict>
     <OptionInfer>On</OptionInfer>
     <OptionExplicit>On</OptionExplicit>
-    <Version>0.6.0</Version>
+    <Version>0.7.0</Version>
     <Product>KOCH Send to PrusaSlicer (KOCH Engineering)</Product>
     <AssemblyTitle>KOCH Send to PrusaSlicer core</AssemblyTitle>
     <Company>KOCH Engineering</Company>
     <Authors>KOCH Engineering</Authors>
-    <Copyright>(c) 2026 KOCH Engineering</Copyright>
+    <Copyright Condition="$([System.DateTime]::Now.Year) == 2026">(c) 2026 KOCH Engineering</Copyright>
+    <Copyright Condition="$([System.DateTime]::Now.Year) != 2026">(c) 2026-$([System.DateTime]::Now.Year) KOCH Engineering</Copyright>
     <Description>Sends Alibre Design parts to PrusaSlicer.</Description>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <RestoreAdditionalProjectSources>https://api.nuget.org/v3/index.json</RestoreAdditionalProjectSources>

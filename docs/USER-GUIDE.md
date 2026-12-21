@@ -23,7 +23,6 @@ In Alibre Design, go to the **Add-on** tab and click **Send to Slicer**:
 | **Send to slicer** | Exports the open part, or all parts of the open assembly, and opens them in your slicer |
 | **Settings…** | Choose the slicer and how parts are exported (section 3) |
 | **About…** | Version, KOCH Engineering and links |
-| **Reload add-on** | Loads a newly installed version without restarting Alibre |
 
 ---
 
@@ -134,7 +133,7 @@ Bambu Studio has a known issue where it sometimes ignores files sent to a window
 | The parts are 25 times too small (or too big) in the slicer | STL files carry no units, and slicers read them as millimetres. Since 0.5.0 the add-on scales an STL that Alibre wrote in **inches or feet** to millimetres by itself (the log says *STL units: … scaled x25.4*). If parts are still the wrong size, check Alibre's **System Options → STL → Output Units** (millimetres is best) and *Scale*, or choose **STEP**, which carries its units. (Reported by CADmatt on the Alibre forum.) |
 | "This is a drawing" | Open the part or assembly instead |
 | The button still shows the old logo | Restart Alibre Design (section 3.4) |
-| Anything else | **About → Report a problem…** makes a zip with the log and settings (file names and your user name hidden) and opens an e-mail to KOCH Engineering – attach the zip and send it. Nothing is sent automatically. See the [README](../README.md#something-not-working-report-a-problem). |
+| Anything else | **About → Report a problem…** describe what happened and click **Send report** – the log and settings go straight to KOCH Engineering (file names and your user name hidden). Nothing is sent before you click. See the [README](../README.md#something-not-working-report-a-problem). |
 
 ---
 

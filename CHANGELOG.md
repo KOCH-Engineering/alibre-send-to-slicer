@@ -1,6 +1,13 @@
 # Changelog
 
 
+## 0.7.0 – 2026-12-21
+- **Send a problem report with one click.** *About → Report a problem…* now has **Send report**: the zip with the log and settings goes over a secure connection straight to KOCH Engineering's own web server, which passes it on by e-mail – no e-mail program, no attaching. Nothing is sent before you click it. You can add your e-mail address if you would like an answer. Reports are deleted from the server after 90 days. If sending fails (no internet), the e-mail way is offered as before.
+- **Simpler menu:** *Reload add-on* is gone – the add-on now notices a newly installed version and reloads itself.
+- The report window grows with Windows' text size (125 %, 150 %).
+- The log notes only slicers among the running programs – no other program names.
+- **Updating:** this version changes the part Alibre loads at start, so it is installed **when you close Alibre Design** – click **Update**, finish your work and close Alibre; Windows asks for permission once.
+
 ## 0.6.0 – 2026-11-30
 - **Updates without closing Alibre Design**: after you click **Update**, the add-on installs the new version at once and reloads itself. Only when the part Alibre keeps open (the loader) has changed – as in this version – the update waits until you close Alibre.
 - **One name everywhere** (KOCH Engineering add-ons now follow one rule): the add-on is installed in `C:\ProgramData\Alibre AddOns\KochSendToSlicer` (was `KochPrusaSlicer`), with `KochSendToSlicer.dll`; settings in `%APPDATA%\KOCH Engineering\KochSendToSlicer` (was `…\PrusaSlicer`), log in `%LOCALAPPDATA%\Alibre AddOns\KochSendToSlicer`, exported files in `%TEMP%\KochSendToSlicer`. The old folders are cleaned up: the installer removes the old add-on folder and its entry in Windows' app list, and the add-on moves your settings and log and removes the old temporary folder the first time it starts.

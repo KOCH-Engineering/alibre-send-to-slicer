@@ -2,8 +2,8 @@
 ' (c) 2026 KOCH Engineering (Henrik J. Koch, Denmark) - MIT License
 '
 ' This small DLL is what Alibre loads and locks. It reads KochSendToSlicer.Core.dll into memory
-' (so that file is never locked). After installing a new core, "Reload add-on" picks it up
-' without restarting Alibre Design.
+' (so that file is never locked). After installing a new core, the core notices it
+' and reloads itself without restarting Alibre Design.
 
 Option Strict Off
 
@@ -48,7 +48,6 @@ Namespace AlibreAddOnAssembly
         Private Const ROOT_ID As Integer = 6100
         Private Const CMD_SEND As Integer = 6101
         Private Const CMD_SETTINGS As Integer = 6102
-        Private Const CMD_RELOAD As Integer = 6103
         Private Const CMD_ABOUT As Integer = 6104
         Private Const TITLE As String = "Send to Slicer"
 
@@ -136,7 +135,7 @@ Namespace AlibreAddOnAssembly
 
         Public Function SubMenuItems(menuId As Integer) As Array Implements IAlibreAddOn.SubMenuItems
             If menuId <> ROOT_ID Then Return Nothing
-            Return New Integer() {CMD_SEND, CMD_SETTINGS, CMD_ABOUT, CMD_RELOAD}
+            Return New Integer() {CMD_SEND, CMD_SETTINGS, CMD_ABOUT}
         End Function
 
         Public Function MenuItemText(menuId As Integer) As String Implements IAlibreAddOn.MenuItemText
@@ -145,7 +144,6 @@ Namespace AlibreAddOnAssembly
                 Case CMD_SEND : Return "Send to slicer"
                 Case CMD_SETTINGS : Return "Settings…"
                 Case CMD_ABOUT : Return "About…"
-                Case CMD_RELOAD : Return "Reload add-on"
                 Case Else : Return String.Empty
             End Select
         End Function
@@ -155,7 +153,6 @@ Namespace AlibreAddOnAssembly
                 Case CMD_SEND : Return "Export the open part - or every part of the open assembly - and open them in PrusaSlicer, Bambu Studio or OrcaSlicer"
                 Case CMD_SETTINGS : Return "Slicer, copies, suppressed/hidden parts and export folder"
                 Case CMD_ABOUT : Return "KOCH Engineering · Henrik J. Koch · Denmark"
-                Case CMD_RELOAD : Return "Load a newly installed version without restarting Alibre Design"
                 Case Else : Return "KOCH Send to Slicer"
             End Select
         End Function
@@ -176,15 +173,6 @@ Namespace AlibreAddOnAssembly
         Public Function InvokeCommand(menuId As Integer, sessionIdentifier As String) As IAlibreAddOnCommand Implements IAlibreAddOn.InvokeCommand
             Dim owner As IWin32Window = New AlibreWindow(_hwnd)
             Try
-                If menuId = CMD_RELOAD Then
-                    Dim before = _coreVersion
-                    UnloadCore()
-                    LoadCore()
-                    Log.Write("Reloaded core " & before & " -> " & _coreVersion)
-                    MessageBox.Show(owner, If(_core Is Nothing, "Reload failed - see the log:" & vbCrLf & Log.FilePath,
-                                              "Send to Slicer reloaded (version " & _coreVersion & ")."), TITLE)
-                    Return Nothing
-                End If
                 If _core Is Nothing Then LoadCore()
                 If _core Is Nothing Then
                     MessageBox.Show(owner, "The add-on could not start. See the log:" & vbCrLf & Log.FilePath, TITLE)

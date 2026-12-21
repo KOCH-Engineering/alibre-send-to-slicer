@@ -1,8 +1,8 @@
 # Builds and installs the "KOCH Send to Slicer" add-on for Alibre Design (KOCH Engineering).
 # Easiest: double-click install.cmd. Requires the .NET SDK.
 #
-# If Alibre Design is running, only the core is updated (no restart needed):
-# then click Add-on > Slicer > Reload add-on in Alibre.
+# If Alibre Design is running, only the core is updated (no restart needed),
+# and the add-on reloads itself in Alibre.
 
 $ErrorActionPreference = 'Stop'
 
@@ -52,7 +52,7 @@ Copy-Item (Join-Path $CoreOut 'linkedin.png') $InstallDir -Force
 if ($quick) {
     Write-Host ''
     Write-Host 'Alibre Design is running: the core was updated.' -ForegroundColor Green
-    Write-Host 'In Alibre click  Add-on > Slicer > Reload add-on  to use it.' -ForegroundColor Green
+    Write-Host 'The add-on reloads itself in Alibre within a few seconds.' -ForegroundColor Green
     exit 0
 }
 

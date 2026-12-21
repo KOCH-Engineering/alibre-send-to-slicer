@@ -201,7 +201,15 @@ Namespace KochSendToSlicer
                         hits.Add(f)
                     End If
                 Catch ex As Exception
-                    Plugin.Log("Find: could not read process " & p.ProcessName & ": " & ex.Message)
+                    ' only slicers are of interest - other programs are not written to the log
+                    Dim n2 = ""
+                    Try
+                        n2 = p.ProcessName.ToLowerInvariant()
+                    Catch
+                    End Try
+                    If n2.Contains("prusa") OrElse n2.Contains("bambu") OrElse n2.Contains("orca") Then
+                        Plugin.Log("Find: could not read process " & p.ProcessName & ": " & ex.Message)
+                    End If
                 End Try
             Next
         End Sub

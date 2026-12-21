@@ -33,6 +33,8 @@ Namespace KochSendToSlicer
             End Get
         End Property
 
+        Private _watch As CoreWatch
+
         Public Sub New(installFolder As String, logIt As Action(Of String))
             Me.New(installFolder, logIt, Nothing)
         End Sub
@@ -54,6 +56,7 @@ Namespace KochSendToSlicer
                 Updater.Start("Send to Slicer", "alibre-send-to-slicer", "KOCH-Send-to-Slicer-Setup-", Version, logIt, 35000, IO.Path.Combine(installFolder, IconMaker.RibbonIcon), reloadIt)
             Catch
             End Try
+            _watch = New CoreWatch(installFolder, "KochSendToSlicer.Core.dll", reloadIt, AddressOf Log)
         End Sub
 
         Public Sub ShowAbout(owner As IWin32Window)
@@ -132,6 +135,7 @@ Namespace KochSendToSlicer
         End Sub
 
         Public Sub Dispose() Implements IDisposable.Dispose
+            If _watch IsNot Nothing Then _watch.Dispose()
         End Sub
     End Class
 
