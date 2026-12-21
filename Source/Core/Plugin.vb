@@ -71,13 +71,8 @@ Namespace KochSendToSlicer
                 If f.ShowDialog(owner) <> DialogResult.OK Then Return
             End Using
             s.Save()
-            If Not String.Equals(s.SlicerPath, s.IconFor, StringComparison.OrdinalIgnoreCase) Then
-                Dim name = If(s.SlicerPath = "", "the default slicer", SlicerLocator.SlicerName(s.SlicerPath))
-                If IconMaker.UpdateRibbonIcon(s) Then
-                    MessageBox.Show(owner, "The Slicer button will show the " & name & " logo the next time Alibre Design starts." & vbCrLf &
-                                    "(The About window shows it right away.)", Title, MessageBoxButtons.OK, MessageBoxIcon.Information)
-                End If
-            End If
+            ' the ribbon button shows the chosen slicer's logo from the next start of Alibre - no need to say so
+            If Not String.Equals(s.SlicerPath, s.IconFor, StringComparison.OrdinalIgnoreCase) Then IconMaker.UpdateRibbonIcon(s)
         End Sub
 
         ''' <summary>The main command: export the part(s) of the session and open them in PrusaSlicer.</summary>
