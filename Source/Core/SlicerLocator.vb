@@ -322,6 +322,11 @@ Namespace KochSendToSlicer
             Start(exe, sb.ToString().Trim(), first)
         End Sub
 
+        ''' <summary>Starts PrusaSlicer without files (they follow through --single-instance when it is ready).</summary>
+        Public Sub StartEmpty(exe As String)
+            Start(exe, "--single-instance", True)
+        End Sub
+
         Private Sub Start(exe As String, args As String, first As Boolean)
             If Not first Then Threading.Thread.Sleep(3000)   ' let the first batch start the slicer
             Dim psi As New ProcessStartInfo(exe, args) With {.UseShellExecute = False, .WorkingDirectory = Path.GetDirectoryName(exe)}

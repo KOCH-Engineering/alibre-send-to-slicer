@@ -113,10 +113,18 @@ Namespace KochSendToSlicer
 
             ' 3. Open in PrusaSlicer (one object per file argument)
             Try
-                SlicerLocator.Open(exe, result.Files)
                 Dim arrange = s.ArrangeAfterLoad AndAlso result.Files.Count > 1
-                If arrange OrElse SlicerLocator.IsPrusa(exe) Then Arranger.ArrangeWhenLoaded(exe, result.Files.ToList(), arrange)
-                Log("Sent " & result.Files.Count & " objects (" & result.Exported & " files) to " & exe)
+                If SlicerLocator.IsPrusa(exe) AndAlso Not Arranger.IsRunning(exe) Then
+                    ' start PrusaSlicer empty and send the files once it is ready - files given at its start are lost
+                    ' when a configuration update is waiting
+                    SlicerLocator.StartEmpty(exe)
+                    Arranger.SendWhenReady(exe, result.Files.ToList(), arrange)
+                    Log("Started " & exe & " - the " & result.Files.Count & " objects (" & result.Exported & " files) follow when it is ready")
+                Else
+                    SlicerLocator.Open(exe, result.Files)
+                    If arrange Then Arranger.ArrangeWhenLoaded(exe, result.Files.ToList(), arrange)
+                    Log("Sent " & result.Files.Count & " objects (" & result.Exported & " files) to " & exe)
+                End If
             Catch ex As Exception
                 Log("Starting the slicer failed: " & ex.ToString())
                 MessageBox.Show(owner, "Could not start the slicer:" & vbCrLf & exe & vbCrLf & vbCrLf & ex.Message, Title,

@@ -1,6 +1,9 @@
 # Changelog
 
 
+## 0.7.2 – 2026-12-22
+- When PrusaSlicer is not running, the add-on starts it first and sends the parts once it is ready. A PrusaSlicer that starts while a configuration update is waiting did not load parts given at its start – now they always arrive.
+
 ## 0.7.1 – 2026-12-21
 - Report a problem: more of the report is anonymized when *Hide file names* is ticked.
 
