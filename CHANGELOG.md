@@ -1,6 +1,10 @@
 # Changelog
 
 
+## 0.7.3 – 2026-12-23
+- Report a problem: a report that cannot be sent right away is kept and sent by itself the next time Alibre Design starts – no e-mail program needed. The add-on's log notes each step of sending. The "Thank you – sent" message comes on top of Alibre and names the folder of the copy, and the report tells a little more about the computer (virtual machine or not, screen scaling, whether the 3Dconnexion driver runs).
+- When an update can only be finished with Alibre closed, the add-on says so clearly, and the installer no longer waits unseen while Alibre is running.
+
 ## 0.7.2 – 2026-12-22
 - When PrusaSlicer is not running, the add-on starts it first and sends the parts once it is ready. A PrusaSlicer that starts while a configuration update is waiting did not load parts given at its start – now they always arrive.
 

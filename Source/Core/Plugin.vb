@@ -56,6 +56,10 @@ Namespace KochSendToSlicer
                 Updater.Start("Send to Slicer", "alibre-send-to-slicer", "KOCH-Send-to-Slicer-Setup-", Version, logIt, 35000, IO.Path.Combine(installFolder, IconMaker.RibbonIcon), reloadIt)
             Catch
             End Try
+            Try
+                ReportUpload.SendKeptLater("Send to Slicer", logIt, 90000)   ' reports that could not be sent before
+            Catch
+            End Try
             _watch = New CoreWatch(installFolder, "KochSendToSlicer.Core.dll", reloadIt, AddressOf Log)
         End Sub
 
